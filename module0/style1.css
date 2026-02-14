@@ -1,0 +1,128 @@
+p {
+    color:blue;
+    font-size: 20px;
+}
+/* class is usablewe can use it in anywhere */ 
+.bluecolor{
+    color:red;
+    font-size: 35px;
+}
+/* id is not usablewe unique */ 
+#css3{
+    color:brown;
+    font-size: 40px;
+}
+
+* {
+ color:black;
+}
+/* group tag */
+h1,h4,tr{
+    font-size: 30px;
+}
+
+/* background-img */
+body{
+    background-color: aqua;
+    background-image: url("bg_img.jpg");
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: auto;
+    
+} 
+
+/* mergin */
+
+td,th,tr{
+    border-style:solid;
+}
+#dbl1{
+    border-style: double;
+}
+#dbl2{
+    border-style: dashed;
+}
+#dbl3{
+    border-style:dotted;
+}
+#d1{
+    height: 500px;
+    width: 500px;
+    background-color: azure;
+    margin: 10%;
+    border-radius: 50px;
+    text-align: center;
+}
+h3{
+    display: none;
+}
+.img1{
+    float:left;
+    padding: 25%;
+}
+p{
+    font-size: 20px;
+    font-style: italic;
+    color: brown;
+}
+.btn1{
+    background-color: black ;
+    width:100px;
+    height: 50px;
+    color: aliceblue;
+}
+
+.btn1{
+    background-color: yellowgreen;
+    width:100px;
+    height: 50px;
+    color: aliceblue;
+}
+
+.btn1:hover{
+    background-color: blue;
+    
+}
+
+p{
+    line-height: 200%;
+    margin: 2px 3px 2px 3px ;
+}
+.bttn1{
+    margin: 100px;
+}
+.bttn2{
+    padding: 100px;
+}
+.bg2{
+    /*filter: blur(20px);*/
+    filter: brightness(200px);
+}
+p{
+    height: 400px;
+    width: 600px;
+    overflow: auto;
+}
+h1{
+    color: blue;
+    position: fixed;
+    position:absolute;
+}
+#wrp{
+    word-wrap: break-word;
+    width: 10px;
+    color: beige;
+}
+.test{
+    display: flex;
+    justify-content: space-evenly;
+}
+
+:root{
+    --color: blue;
+    --font-size:40px ;
+}
+h5{
+    color: var(--color);
+    font-size:var(--font-size) ;
+}

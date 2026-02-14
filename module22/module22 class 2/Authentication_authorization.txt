@@ -1,0 +1,5 @@
+Authentication: I would like to log in a web application so when my user id and password is correct then i can login,
+		or i cannot login so this process is called authentication
+
+Authorization: After login how many itrems he can change or he can see. ostad platform a teacher see different views
+		 a pupil show different views an admin see different views so this process in authorization  

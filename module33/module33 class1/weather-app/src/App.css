@@ -1,0 +1,17 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap");
+
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box; /*box sizing diye bujhano hoy border ta box er vitore hobe*/
+  font-family:
+    "Inter", sans-serif; /* lekhar font+ lekha dekhte kirokom hobe seta bujhay*/
+  color: rgb(245, 245, 246);
+}
+
+.app {
+  min-height: 100vh;
+  display: grid;
+  background-color: #4e71ff;
+  background-image: linear-gradient(160deg, #4e71ff 0%, #8dd8ff 100%);
+}

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Update page</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/milligram/1.4.1/milligram.css">
+</head>
+<body>
+    <div class="container">
+        <div class="row">
+            <div class="column">
+                <h1 style="text-align: center;" >Update a Product:</h1>
+                <label for="ProductName">Product name:</label>
+                <input type="text" id="ProductName">
+                <label for="ProductCode">Product Code:</label>
+                <input type="text" id="ProductCode">
+                <label for="ProductPrice">Price:</label>
+                <input type="text" id="ProductPrice">
+                <label for="ProductQuantity">Quantity:</label>
+                <input type="text" id="ProductQuantity">
+                <label for="ProductTotal_Price">Total Price:</label>
+                <input type="text" id="ProductTotal_Price">
+                <button onclick="update_product()">Submit</button>
+            </div>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <script>
+        get_product_info()
+        async function get_product_info(){
+        const url_id = new URLSearchParams(window.location.search)
+        const id = url_id.get('id');
+        console.log(id)
+        let URL =`https://crud.teamrabbil.com/api/v1/ReadProductByID/${id}`
+        let response = await axios.get(URL)
+        let data =response.data['data'][0];
+            document.getElementById("ProductName").value = data['ProductName']
+            document.getElementById("ProductCode").value = data['ProductCode']
+            document.getElementById("ProductPrice").value = data['UnitPrice']
+            document.getElementById("ProductQuantity").value = data['Qty']
+            document.getElementById("ProductTotal_Price").value = data['TotalPrice']
+       
+    }
+    async function update_product(){
+            let Product_name = document.getElementById("ProductName").value
+            let Product_code = document.getElementById("ProductCode").value
+            let Product_price = document.getElementById("ProductPrice").value
+            let Product_quantity = document.getElementById("ProductQuantity").value
+            let Product_total_price = document.getElementById("ProductTotal_Price").value
+            product_obj ={
+                "ProductName":Product_name,
+                "ProductCode":Product_code,
+                "UnitPrice":Product_price,
+                "Qty":Product_quantity,
+                "TotalPrice":Product_total_price
+            }
+            const url_id = new URLSearchParams(window.location.search)
+            const id = url_id.get('id');
+            let url =`https://crud.teamrabbil.com/api/v1/UpdateProduct/${id}`
+            response = await axios.post(url,product_obj)
+            window.location="module18_class1.html";
+
+    }
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Tasks</title>
+</head>
+<body>
+
+    <div>
+        <form method="GET" style="display: flex">
+            <input type="text" name="search-area" value="{{ search_input }}" placeholder="Search your Task">
+            <input type="submit" value="Search">
+        </form>
+    </div>
+
+    {% if tasks|length > 0 %}
+        <a href="{% url 'task-create' %}">Add Task</a>
+    {% endif %}
+
+    {% for task in tasks %}
+        <div>
+            {% if task.complete %}
+                <i><s><a href="{% url 'task-detail' task.id %}">{{ task.title }}</a></s></i>
+            {% else %}
+                <a href="{% url 'task-detail' task.id %}">{{ task }}</a>
+            {% endif %}
+            <a href="{% url 'task-delete' task.id %}">Delete</a>
+            <a href="{% url 'task-update' task.id %}">Edit</a>
+
+        </div>
+    {% empty %}
+        <div>
+            <h3>No task created</h3>
+            <h3>Create a <a href="{% url 'task-create' %}">New Task</a></h3>
+        </div>
+    {% endfor %}
+
+</body>
+</html>

@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>module 17 class 1</title>
+</head>
+<body>
+    <script>
+
+        /* let result = number_array.filter(function(item){
+        return item >40;
+        })
+        document.write("<br>"+result) */
+
+        // module 17 pre recorded videos 
+        // Array
+        let fruits =["apple", "banana", "cherry", "orange"]
+        document.write(fruits)
+        document.write("<br>")
+        document.write(fruits[2])
+        document.write("<br>")
+        document.write(fruits.length)
+        document.write("<br>")
+        for (let i=0; i<fruits.length; i++){
+            document.write(fruits[i]+"<br>")
+        } 
+        document.write("Hello"+"<br>")
+    // for in loop in array
+        for (let fruit in fruits){
+            document.write(fruits[fruit]+"<br>")
+
+        } 
+    
+    // ooject with fon in loop
+    person = {
+        name: "ahnaf",
+        age: 27,
+        country : "bang",
+        city: "Dhaka"
+    }
+    for (let item in person){
+        document.write(item + " : " +person[item] + "<br>");
+    }
+    //  2 array add
+    arr1 = ["a","b","c","d","e"] 
+    arr2 = ["f","g","h"] 
+    let arr3 = arr1.concat(arr2);
+    document.write(arr3) 
+    // string to array convert
+    let name_of_string = "Abdullah Ahnaf"
+    let name_of_array = Array.from(name_of_string)
+    document.write(name_of_array[3]);
+
+    //array filter
+    let number_array = [60,70,80,90,20,30,40,50]
+    let result = number_array.filter(function(item){
+        return item >50;
+     })
+    document.write("<br>"+result) 
+     
+    //array find and find index 
+    let find_result = number_array.find(function(value){
+        return value>50;
+    })
+    document.write("<br>"+find_result)
+
+    let find_index = number_array.findIndex(function(value){
+        return value >70;
+    })
+    document.write("<br>"+find_index+"<br>")
+
+    // for each Method
+
+    let list_item = number_array.forEach(function(item){
+        document.write(item+"<br>")
+    })
+   
+    // includes method 
+    let includes = number_array.includes(20)
+     document.write(includes)
+    
+     document.write("<br>")
+      // index of method 
+
+      let indexof = number_array.indexOf(60)
+      document.write(indexof)
+      document.write("<br>")
+    
+      // revarse
+    let reverse = number_array.reverse()
+    document.write(reverse)
+    document.write("<br>")
+    //push
+    number_array.push(100,20)
+    document.write(number_array)
+    document.write("<br>")
+    //pop
+    number_array.pop()
+    document.write(number_array)
+    document.write("<br>")
+
+    //Array sort 
+    document.write(number_array)
+    document.write("<br>")
+    number_array.sort()
+    document.write(number_array)
+    document.write("<br>")
+    
+    //slice
+
+     let slice =number_array.slice(1,4)
+     document.write(slice)
+     document.write("<br")
+
+     //Remove using splice
+    let remove_splice = number_array.splice(2,3) //number_array.splice(index number,how many items i want to remove )
+     console.log(number_array)
+     document.write("<br")
+
+     //add using splice
+
+     let add_splice = number_array.splice(2,0,555) //number_array.splice(index number,how many items i want to remove, add value )
+     console.log(number_array)
+     document.write("<br")
+
+     // STRING
+     //charAt (any character find from a string)
+     country = "Bangladesh"
+    let char =  country.charAt(4);
+    console.log(char)
+     
+    // concat 2 string add
+    let fname = "Ahnaf";
+    let lname = "Shahriar";
+    let name = fname.concat(lname)
+    console.log(name)
+    console.log("My name is ${fname} ${lname}")
+
+    //indexof (any word in which index number)
+    let index_of = lname.indexOf("h")
+    console.log(index_of)
+
+     //Lastindexof (any word in which index number)
+     let last_index_of = lname.lastIndexOf("h")
+    console.log(last_index_of)
+
+    // replace
+    console.log(country.replace("desh","deshii"))
+
+    // portion of a string
+    console.log(country.substr(6,4)) //country.substr(index number,how many alphabets)
+
+    // portion of a string
+    console.log(country.substring(0,6)) //country.substr(index number start,index number end)
+
+    // uppercase
+    console.log(country.toUpperCase())
+
+    // lowercase
+    console.log(country.toLowerCase())
+    
+    //Trim
+    let shorif = "    my name is shoriful    islam     "
+    console.log(shorif.length)
+
+    let shorif_new = shorif.trim();
+    console.log(shorif_new.length)
+    
+    //date /time /year
+
+    let obj = new Date();
+    console.log(obj.getDate())
+    console.log(obj.getDay())
+    console.log(obj.getHours())
+    console.log(obj.getFullYear())
+    console.log(obj.getMonth())
+    console.log(obj.getTimezoneOffset())
+    console.log(obj.toLocaleTimeString())
+    console.log(obj.getTime())
+
+    // Math
+    let num1 = 7.5;
+    
+    //absulote value
+    console.log(Math.abs(num1))
+    // float value to integer value    
+    console.log(Math.ceil(num1))
+    // float value to integer value    
+    console.log(Math.round(num1))
+    // max 
+    console.log(Math.max(3465,5,34,56,23412,43,54,546))
+    //min
+    console.log(Math.min(3465,5,34,56,23412,43,54,546))
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    </script>
+</body>
+</html>

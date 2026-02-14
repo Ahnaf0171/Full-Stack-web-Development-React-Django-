@@ -1,0 +1,44 @@
+1. install virtual environment
+1. python -m venv .venv in the terminal then or (first open cmd  isntall pipenv 1. pip install pipenv 2. pipenv shell in terminal)  
+
+2. django install
+pip install django in the virtual enviornment terminal
+
+3.Project install 
+django-admin startproject first (name of project first)
+
+4.App install 
+python manage.py startapp website (name of app website)
+&&& first project settings.py file add 'website', in the instlled apps
+
+5. website app views.py file write
+from django.http import HttpResponse
+# Create your views here.
+def home(request):
+    return render(request,'home.html')
+def contact(request):
+    return HttpResponse("hello i am contact")
+def about(request):
+    return HttpResponse("hello i am about")
+
+
+6.in the website app create urls.py file write
+
+from django. urls import path
+from . import views
+
+urlpatterns = [
+    path('', views.home),
+    path('about/', views.about),
+    path('contact/', views.contact),
+]
+&&& 
+import include 
+path ('', include('website.urls')), 
+add in the main project named first urls.py file 
+
+for showing html file change in the website app views.py file re-write  
+1.	def home(request):
+    		return render(request,'home.html')
+2. create a folder in templates in website app and in the templates folder create home.html file 	
+ 

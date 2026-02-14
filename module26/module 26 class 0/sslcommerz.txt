@@ -1,0 +1,17 @@
+name 
+www.testing.com
+company name
+abcd
+location 
+dhaka
+email
+djangoostad@gmail.com
+name
+django
+number
+01617533221
+username
+django    OR djangoostad
+pass
+Django@0171
+storeID

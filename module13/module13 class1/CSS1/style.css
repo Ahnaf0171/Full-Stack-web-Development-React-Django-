@@ -1,0 +1,22 @@
+.height{
+    height: 350px;
+}
+.img{
+    background-image: url("../assets/coding_p1.jpg");
+    background-size: cover;
+    height: 200px;
+    border-radius: 15px;
+}
+.bld{
+    font-size: 20px;
+    font-weight: 800;
+    padding: 5px;
+}
+.crd-4{
+    text-align: center;
+}
+.card1{
+    border-radius: 15px;
+    border:1px solid black; 
+    padding: 20px;
+}

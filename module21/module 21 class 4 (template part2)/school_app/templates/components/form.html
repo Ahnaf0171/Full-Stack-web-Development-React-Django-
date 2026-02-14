@@ -1,0 +1,61 @@
+{% load form_tags %}
+
+<div class="container">
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+         <!--{{ form.as_p }} Normal way-->         
+          <!-- using loop-->          
+           {% for field in form %}
+                <div class="mb-3">                
+                    <label for="exampleFormControlInput1" class="form-label">{{ field.label }}</label>  
+                        {{ field }}            
+                </div>          
+            {% endfor %}    
+        <!-- Manually rendering form fields -->
+<!--
+       
+        <div class="mb-3">
+            <label for="id_name" class="form-label">{{ form.name.label }}</label>
+            <input type="text" id="id_name" class="form-control" name="name" value="{{ form.name.value }}">
+        </div>
+
+       
+        <div class="mb-3">
+            <label for="id_id" class="form-label">{{ form.id.label }}</label>
+            <input type="text" id="id_id" class="form-control" name="id" value="{{ form.id.value }}">
+        </div>
+
+        
+        <div class="mb-3">
+            <label for="id_category" class="form-label">{{ form.category.label }}</label>
+            {{ form.category|add_class:"form-select" }}
+        </div>
+
+        
+        <div class="mb-3">
+            <label for="id_dept" class="form-label">{{ form.dept.label }}</label>
+            <input type="text" id="id_dept" class="form-control" name="dept" value="{{ form.dept.value }}">
+        </div>
+
+       
+        <div class="mb-3">
+            <label for="id_picture" class="form-label">{{ form.picture.label }}</label>
+            <input type="file" id="id_picture" class="form-control" name="picture">
+        </div>
+
+       
+        <div class="mb-3">
+            <label for="id_address" class="form-label">{{ form.address.label }}</label>
+            <textarea id="id_address" class="form-control" name="address" rows="3">{{ form.address.value }}</textarea>
+        </div>
+
+        
+        <div class="mb-3">
+            <label for="id_phone_number" class="form-label">{{ form.phone_number.label }}</label>
+            <input type="text" id="id_phone_number" class="form-control" name="phone_number" value="{{ form.phone_number.value }}">
+        </div>
+  -->
+        <button class="btn btn-primary" type="submit">Add</button>
+
+    </form>
+</div>

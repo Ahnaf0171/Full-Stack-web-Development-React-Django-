@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+
+{% block content %}
+{% for student in students %}
+<div class="card" style="width: 18rem;">
+    <img src="{{ student.picture.url }}" class="card-img-top" alt="...">
+    <div class="card-body">
+      <h5 class="card-title">Name: {{student.name}}</h5>
+      <h5 class="card-title">Id: {{student.id}}</h5>
+      <h5 class="card-title">Contact: {{student.phone_number}}</h5>
+      <p class="card-text">Address:{{student.address}} <br>Department : {{ student.dept }}</p>
+      <a href="#" type='btn btn primary'>Edit</a>
+      <a href="#" type='btn btn danger'>Delete</a>
+    </div>
+  </div>
+      
+{% endfor %}
+
+{% endblock %}
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/js/bootstrap.bundle.min.js" integrity="sha384-k6d4wzSIapyDyv1kpU366/PK5hCdSbCRGRCMv+eplOQJWyd1fbcAu9OCUj5zNLiq" crossorigin="anonymous"></script>
+  </body>
+</html>

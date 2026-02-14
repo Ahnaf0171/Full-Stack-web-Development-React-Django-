@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 18 class 0</title>
+</head>
+<body>
+        <!-- Ajax: without reloading the webpage i can send request to the server and
+          can get response from the server  so ajax is a developer dream -->
+        <!--   Get request : https://crud.teamrabbil.com/api/v1/ReadProduct    -->
+        <!--  Post request : https://crud.teamrabbil.com/api/v1/CrateProduct    -->
+        
+        <!-- GET Request-->
+        <button onclick="execute_get_request()"> Get Request</button>
+        
+        <!-- POST Request-->
+        <button onclick="Create_product()">create Product</button>
+
+    <script>
+        function execute_get_request(){
+            URL="https://crud.teamrabbil.com/api/v1/ReadProduct";
+            configuration = {method:"GET"};
+
+            fetch(URL,configuration)
+            .then(response => response.json())
+            .then(result =>console.log(result))
+            .catch(error=>console.log(error));
+        }
+        function Create_product(){
+            let url = "https://crud.teamrabbil.com/api/v1/CreateProduct";
+            let data = {name:"Ahnaf", id: 2019,age:27, position:"Software Engineer"}
+            let config = {
+                method:"POST",
+                headers:{"Accept":"application/json","Content-Type":"application/json"},
+                body:JSON.stringify(data)
+            }
+            fetch(url,config)
+            .then(response => response.json())
+            .then(result=> console.log(result))
+            .catch(error => console.log(error))
+        }
+        // class
+        class Person{
+             fname = "Abdullah"
+             lname = "Ahnaf"
+             id = 2019
+            position = "Software Engineer"
+
+         get_name(){
+            return `my name is ${this.fname} ${this.lname} `
+         }
+        }
+        let Ahnaf =new Person()
+        console.log(Ahnaf)
+// class expression another Expression
+        let Addition1= class{
+            num1 = 100
+            num2 = 200
+            addtwo(){
+                return this.num1+this.num2;
+            }
+        }
+        let add2 = new Addition1()
+        console.log(add2.addtwo())
+        // class with constructor method 
+        // constructor method  Auto execution but cannot return a value it can only print 
+        class Animal{
+            constructor(){
+                console.log("hello i am cat")
+            }
+        }
+        let cat = new Animal();
+        //class with constructor method with method
+        class Add{
+            constructor(n1,n2){
+                let sum =n1+n2;
+                console.log(sum)
+            }
+        }
+        let add_two = new Add(20,40);
+        // constructor change the value
+        let Add_Two= class{
+            number1 = 100
+            number2 = 200
+            constructor(a,b){
+                this.number1 = a;
+                this.number2 = b;
+            }
+            add_two_f(){
+                return this.number1+this.number2;
+            }
+        }
+        let Add_obj = new Add_Two(500,1000)
+        console.log(Add_obj.add_two_f())
+
+        // Getter and Setter Method
+        class Product{
+            set price_set(amount){
+                this.cost= amount;
+            }
+            get price_get(){
+                return this.cost
+            }
+        } 
+        let macbook = new Product();
+        macbook.price_set = 1000;
+        console.log(macbook)
+        console.log(macbook.price_get)
+
+         // class with static keyword without any object we can call anything from the blueprint
+         class Person_ahnaf{
+            static f_name = "Abdullah"
+            static l_name = "Ahnaf"
+            static position = "Data Scientist"
+
+        static about(){
+            return `my name is ${this.f_name} ${this.l_name} and i am a ${this.position}`
+         }
+        }
+        console.log(Person_ahnaf.l_name)
+        console.log(Person_ahnaf.position)
+        console.log(Person_ahnaf.about())
+        
+        // Inheritance
+        class Father{
+            n1 = 100;
+            n2= 200;
+            sum_two(){
+                return this.n1+this.n2;
+            }
+        }
+        class Son extends Father{
+        }
+        let son_obj = new Son()
+        console.log(son_obj.sum_two())
+
+        // Inheritance with constructor with parameter in father class it means parent class
+        class Father_c{
+            n1 = 100;
+            n2= 200;
+            constructor(msg){
+                console.log(`Hello, I am ${msg}`);
+            }
+            
+        }
+        class Son_c extends Father_c{
+        }
+        let father_obg = new Father_c("father")
+        let son_obj1 = new Son_c("son from father")
+        console.log(son_obj1)
+        console.log(father_obg)
+
+          // Inheritance with constructor with parameter in son class it means child class 
+          // so father cannot get the property of son but son must need a permission using super() function 
+          class Father_c1{
+            n1 = 100;
+            n2= 200;
+            
+        }
+        class Son_c1 extends Father_c1{
+            constructor(msg){
+                super()                           //father class permission
+                console.log(`Hello, I am ${msg}`);
+            }
+        }
+        let father_obg1 = new Father_c1("father")
+        let son_obj2 = new Son_c1("son from father")
+        console.log(son_obj1)
+        console.log(father_obg)
+
+        // Inheritance with constructor  in father and child class
+        class Father_con{
+            constructor(){
+                console.log(`Hello, I am father constructor`);
+            }
+            
+        }
+        class Son_con extends Father_con{
+            constructor(){
+                super();
+                console.log(`Hello, I am child constructor`);
+                
+            }
+        }
+        let father_object = new Father_con()
+        let son_object = new Son_con()
+
+        // Inheritance with constructor  in father and child class with parameter
+        class Father_cons{
+            constructor(msg1){
+                console.log(`Hello, I am father constructor ${msg1}`);
+            }
+            
+        }
+        class Son_cons extends Father_cons{
+            constructor(msg2){
+                super();
+                console.log(`Hello, I am child constructor ${msg2}`);
+                
+            }
+        }
+        let father_object1 = new Father_cons("Father")
+        let son_object1 = new Son_cons("Son")
+
+        //Polimorphisom
+        //Method Overriding
+         class father_m{
+            get_myname(){
+                return `my name is father_m` 
+            }
+        }
+        class son_a extends father_m{
+            get_myname(){
+                return `my name is son_a` 
+            }
+        }
+        father_m_obj =new father_m()
+        son_a_obj = new son_a()
+        console.log(father_m_obj.get_myname())
+        console.log(son_a_obj.get_myname())
+        
+        // Method Overloading In js direct overloading not supported like in a class same name function 
+        // with different parameters but we can use it another way
+        class Addition{
+            add_four(a,b,c,d){
+                if(arguments.length===2){
+                    let r2 = a+b;
+                    return r2
+                }
+                else if(arguments.length===3){
+                    let r3 = a+b+c;
+                    return r3
+                }
+                else{
+                    let r4 = a+b+c+d;
+                    return r4
+                }
+            
+            }
+        }
+        plus =new Addition()
+        console.log(plus.add_four(20,30))
+        console.log(plus.add_four(20,40,40))
+        console.log(plus.add_four(20,40,40,100))
+
+        //Abstraction 
+/*in JS Abstraction is not defined . we cannot use abstract method in Javascript.
+in other language we use abstract method.
+when we use abstract method in a class we cannot create any object in this class 
+like in father class we cannot create anything because it is dead so , when we do not change anything 
+in a class we use abstract method 
+
+abstract class Father{
+fname="Mostafa"; 
+lname="Kamal";
+age = 27
+father_getname(){
+return f"my name is ${this.fname} ${this.lname}"
+}
+}
+class Son extends Father{
+fname="Abdullah";
+lname="Ahnaf";
+age = 27
+ son_getname(){
+return f"my name is ${this.fname} ${this.lname}"
+} 
+let dad_obj = Father()✖️✖️✖️❌❌❌
+we only create Son class obj because Father class in abstract method used we can access Father class anything from son class 
+let son_obj = Son()✔️✔️✔️
+console.log(son_obj.father_getname())
+console.log(son_obj.son_getname())
+
+//Encapsulation - Grouping Data and actions
+(Data hide and protected from other classes 
+controlled access, enhance maintainability)
+ In Js we can use encapsulation in 3 ways 
+1. enclosures 
+2. constructor functions 
+3. ES6 classes
+*/
+        //Encapsulation with enclosures
+        function Count_number(){
+            let count = 0;
+            return {
+                increment: function(){
+                    count++;
+            },
+                decrement: function(){
+                    count--;
+                },
+                result: function(){
+                    return count
+
+                }
+        }
+        }
+        let count_number = Count_number()
+        count_number.increment()//1
+        count_number.increment()//2
+        count_number.increment()//3
+        count_number.increment()//4
+        count_number.increment()//5
+        count_number.increment()//6
+        count_number.decrement()//5
+        count_number.decrement()//4
+        console.log(count_number.result())
+        
+        //Encapsulation with ES6
+         class Count_value{
+            count = 0;
+            increment(){
+                this.count++;
+            }
+            decrement(){
+                this.count--;
+            }
+            get_count(){
+                return this.count
+            }
+         }
+        let counter = new Count_value()
+        counter.increment()
+        counter.increment()
+        counter.increment()
+        counter.increment()
+        counter.increment()
+        counter.decrement()
+        counter.decrement()
+        console.log(counter.get_count())
+
+        //Encapsulation with constructor
+        function Create_count(){
+            let count_value = 0;
+            this.increment = ()=>{
+                count_value++;
+            }
+            this.decrement = ()=>{
+                count_value--;
+            }
+            this.getvalue = ()=>{
+                return count_value;
+            }
+        }
+        let create_count =new Create_count()
+        create_count.increment()
+        create_count.increment()
+        create_count.increment()
+        create_count.increment()
+        create_count.decrement()
+        create_count.decrement()
+        create_count.decrement()
+        console.log(create_count.getvalue())
+
+         
+
+
+    </script>
+</body>
+</html>
+

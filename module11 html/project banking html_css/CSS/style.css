@@ -1,0 +1,45 @@
+*{
+    background-color: black;
+    color: beige;
+}
+.main{
+    padding: 200px;
+}
+.title{
+    text-align: center;
+}
+.row{
+    display: flex;
+    margin-left: 300px;
+
+}
+.content{
+    
+    margin: 20px;
+    padding: 10px;
+    border: solid 1px;
+    border-radius: 3px;
+   
+}
+.section1{
+    text-align: center;
+    margin-top: 50px;
+}
+.section2{
+    display: flex;
+    margin-top: 150px;
+}
+.table{
+    padding:80px;
+    margin-left: 150px;
+}
+td{
+    padding: 10px;
+}
+tr{
+    padding: 10px;
+}
+button{
+    padding: 10px;
+    margin-left: 20px;
+}

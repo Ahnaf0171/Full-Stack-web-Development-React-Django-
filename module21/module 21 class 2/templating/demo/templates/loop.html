@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>People information</h1>
+    <h3>Total Number of person = {{people|length}}</h3>
+    <ul>
+    {% for  person in people %}
+        <li>{{ person }}</li>
+
+    {% endfor %}
+    <ul>
+    <ol>
+        {% for name, age in employees %}
+            <li>My name is {{name}} and i am {{age}} years old</li>
+        {% endfor %}
+    </ol>
+    <h3>Todays Temperature is {{ temperature }}</h3>
+    {% if temperature < 20 %}
+        <h1>Cold</h1>
+    {% elif temperature > 20 and temperature < 30 %}
+        <h1>Normal</h1>
+    {% elif temperature > 30 and temperature < 40 %}
+        <h1>Hot</h1>
+    {% endif %}
+    {% if people|length < 8 %}
+    <h1>We need more members</h1>
+    {% endif %}
+    <h1>temperature is {{temperature}} ({% if temperature|divisibleby:2 %} even {% else %} odd {% endif %})</h1>
+</body>
+</html>

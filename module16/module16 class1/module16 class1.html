@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+
+        // module 0 start
+
+
+        document.write("hello i am javascript <br>")
+       
+        // this is javascript comment
+        /*this is javascript comment
+         2/3 line comment */
+        
+         //this is variable
+         var a= 10;
+         var b= 20;
+         var c = a+b;
+        document.write("Total", +c+ "<br>")
+
+        //primitve data type
+        var A = "Abdullah Ahnaf";
+        var B = 102;
+        var C = true;
+        var D = false; 
+        var E; 
+        var F = null;
+
+        document.write("Primitive A: " + A + "<br>")
+        document.write("Primitive B: " + B + "<br>")
+        document.write("Primitive C: " + C + "<br>")
+        document.write("Primitive D: " + D + "<br>")
+        document.write("Primitive E: " + E + "<br>")  
+        document.write("Primitive F: " + F + "<br>")  
+        
+        // Non primitive data type
+        //object
+        object1 = {
+            name : "Abdullah Ahnaf",
+            age : 27,
+            city : "Dhaka"
+        }
+
+        document.write(object1.name,"<br>")
+        document.write(object1.city,"<br>")
+
+        //Array
+        array=["dhaka, Rangpur, Rajshahi, cox's bazar"]
+        document.write(array)
+        
+        //oparetor
+        //arithmathic oparetor
+        var d=10
+        var e= 140
+        var f=e-d;
+        var g=1001
+        g++
+        var h= 108
+        h--;
+        document.write("<br>"+h)
+        document.write("<br>"+g)
+        document.write("<br>"+f)
+
+        //if else oparetor
+         var age= 18;
+         var city="dhaka";
+         if (age>=18 && city=="dhaka"){
+            document.write("<br> you are adult and lived in dhaka")
+         }
+         var marks=87;
+         if (marks>=80 && marks<=100){
+            document.write("<br> A+")
+         }
+         else if (marks>=70 && marks<=79){
+            document.write("<br> A")
+         }
+         else if (marks>=60 && marks<=69){
+            document.write("<br> A-")
+         }
+         else if (marks>=50 && marks<=59){
+            document.write("<br> B")
+         }
+         else if (marks>=40 && marks<=49){
+            document.write("<br> C")
+         }
+         else if (marks>=33 && marks<=39){
+            document.write("<br> D")
+         }
+         else if (marks>=0 && marks<=32){
+            document.write("<br> F")
+         }
+         else{
+            document.write("<br> Invalid Input")
+         }
+
+         var result =188;
+
+         switch(true){
+            case(result>=80 && result<= 100):
+                document.write("<br> A+");
+                break;
+            case(result>=70 && result<= 79):
+                document.write("<br> A");
+                break;
+            case(result>=60 && result<= 69):
+                document.write("<br> b");
+                break;
+            case(result>=50 && result<=59):
+                document.write("<br> c");
+                break;
+            case(result<50):
+                document.write("<br> F");
+                break;
+
+            default:
+                document.write("<br> Invalid Input <br>");
+         }
+
+         // Loop
+         // for loop
+         var i;
+         for (i=1; i<=50; i++){
+            if (i===5 || i=== 8){
+                continue;
+            }
+            if(i===11){
+                break;
+            }
+            document.write("<br><button> for loop</button>",+i)
+         }
+         // while loop
+         var j =1;
+         while(j<11){
+            document.write("<br><button>while loop</button>",+j)
+            j++
+         }
+
+         //do while loop
+          k =1;
+          do{
+            document.write("<br><button> Do while loop</button>",+k)
+            k++;
+          }while(k<=5)
+         document.write("<br>")
+        //function
+         function add(){
+            num1 =10
+            num2= 30
+            num3= num1+ num2;
+            document.write("total" +num3+ "<br>")
+         }
+         add();
+         // function with paramiter
+
+         function subtract(a1,a2){
+            c1= a1-a2;
+            document.write(c1+"<br>")
+         }
+         subtract(20,10);
+         subtract(120,20);
+
+         function name(n1){
+            document.write("my name is "+n1)
+         }
+         name("abdullah Ahnaf <br>")
+
+        // return function
+        function adding(d1,d2){
+            return d1+d2
+        }
+        var r= adding(40,80)
+        document.write(r)
+
+        function nm(){
+            return "Ahnaf "
+        }
+        var name1 = nm() + "Abdullah "
+        document.write("<br>"+name1)
+
+        // object
+        person ={
+            name: "abdullah ahnaf",
+            age: 27,
+            city :" Dhaka",
+            dept : "CSE",
+            man : true
+        }
+        document.write("<br>")
+        document.write(person["age"])
+        document.write("<br>")
+        document.write(person.city)
+
+        // module 0 End
+
+        // main class start
+
+
+        
+    </script>
+    <script src="./module16_class1.js">
+
+    </script>
+</body>
+</html>

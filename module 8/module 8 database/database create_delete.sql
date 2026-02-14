@@ -1,0 +1,7 @@
+CREATE DATABASE alif2
+
+
+
+DROP DATABASE alif2
+
+CREATE DATABASE practice1

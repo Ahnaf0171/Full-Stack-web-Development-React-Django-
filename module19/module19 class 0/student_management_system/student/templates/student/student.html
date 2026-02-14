@@ -1,0 +1,137 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Bootstrap demo</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-lg bg-body-tertiary">
+        <div class="container-fluid">
+          <a class="navbar-brand" href="#">Navbar</a>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse navbar-collapse" id="navbarSupportedContent">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+              <li class="nav-item">
+                <a class="nav-link active" aria-current="page" href="#">Home</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="{% url 'student_profile' %}">Student</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="/teacher/profile/">Teacher</a>
+              </li>
+              <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                  Dropdown
+                </a>
+                <ul class="dropdown-menu">
+                  <li><a class="dropdown-item" href="#">Action</a></li>
+                  <li><a class="dropdown-item" href="#">Another action</a></li>
+                  <li><hr class="dropdown-divider"></li>
+                  <li><a class="dropdown-item" href="#">Something else here</a></li>
+                </ul>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link disabled" aria-disabled="true">Disabled</a>
+              </li>
+            </ul>
+            <form class="d-flex" role="search">
+              <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search">
+              <button class="btn btn-outline-success" type="submit">Search</button>
+            </form>
+          </div>
+        </div>
+      </nav>
+    <h1>Hello, world!</h1>
+    <h1>hello i am HTML home Page</h1>
+    <img src="{% static 'images/small_tree' %}">
+     <!-- DTL : Django Template Language-->
+
+     <h1> hello i am a {{data.name}}</h1>
+     <table border='1px'>
+         <tr>
+             <th>Course</th>
+             <th>Credit</th>
+             <th>marks</th>
+             <th>Grade</th>
+             <th>Course type</th>
+         </tr>
+         {% for i in mark %}
+         <tr>
+             <td>{{i.sub_name}}</td>
+             <td>{{i.credit}}</td>
+             <td>{{i.marks}}</td>
+             <td>
+                 {% if i.marks > 90 %}
+                     <p>A+</p>
+                 {% elif i.marks > 85 %}
+                     <p>A</p>
+                 {% elif i.marks > 80 %}
+                     <p>A-</p>
+                 {% elif i.marks > 70 %}
+                     <p>B</p>
+                 {% else %}
+                     <p>F</p>
+                 {% endif %}
+             </td>    
+             <td>
+                 {% if i.credit == 3.0 %}
+                     <p> Non dept Course</p>
+                 {% else %}
+                     <p>dept Course</p>
+                 {% endif %}
+             </td>
+ 
+         </tr>
+         {% endfor %}
+     </table>
+     <!-- DTL Filtering-->
+     <!-- Filtering in django templates search in google-->
+     <!-- add 2 in a number-->
+     <h1>in 2027 my age will be {{ data.age | add:"2"}}</h1>
+     <!--the age is dividable or not-->
+     {{data.age | divisibleby:"2"}}
+     <!--Length of a string-->
+     <h1>{{data.name | length}}</h1>
+     <!--String slicing-->
+     <h1>{{data.name | slice:"8:14"}}</h1>
+     <!--How many words i want to show-->
+     <h1>{{data.name | truncatewords:1}}</h1>
+     <!--How many characters i want to show-->
+     <h1>{{data.name | truncatechars:9}}</h1>
+     <img src="{% static 'student/images/n.jpg' %}">
+     <table>
+      <thead>
+        <tr>
+        <th>Student ID</th>
+        <th>Student Name</th>
+        <th>Student Email</th>
+        <th>Passing Year</th>
+        <th>mobile_number</th>
+        <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for stu_data in student%}
+        <tr>
+          <td>{{stu_data.id}}</td>
+          <td>{{stu_data.student_name}}</td>
+          <td>{{stu_data.email}}</td>
+          <td>{{stu_data.passing_year}}</td>
+          <td>{{stu_data.mobile_number}}</td>
+          <td><a class="btn btn-primary" href="{% url 'delete_student' stu_data.id %}">Delete</a></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+     </table>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+  </body>
+</html>
+
+
+

@@ -1,0 +1,428 @@
+
+ 					Create a django project and create a form with media files and save it to the database 
+
+in terminal write 
+pip install virtualenv
+virtualenv room
+drag & drop activate.bat
+pip install django
+django-admin stratproject student_management . (note: create in the root directory)
+python manage.py startapp Student
+
+in settings.py file add app name in the installed apps
+	[ 'Student' ]
+
+# media files
+MEDIA_URL = "/media/"
+
+in models.py file write 
+from django.db import models
+import os
+
+#for media files  
+def student_directory_name(instance, file_name):
+    return os.path.join('students/media', instance.name, file_name)
+
+
+# Create your models here.
+class Student(models.Model):
+    name = models.CharField(max_length=50)
+    password = models.CharField(max_length=30)
+    address = models.CharField(max_length=200)
+    city = models.CharField(max_length=50)
+    email = models.EmailField(max_length=50)
+    zip = models.IntegerField()
+    check_box = models.BooleanField()
+    photo = models.ImageField(upload_to= student_directory_name, default=None, null=True)
+
+    def __str__(self):
+        return f"{self.name}"
+
+in admin.py file
+
+from django.contrib import admin
+from . import models
+
+# Register your models here.
+admin.site.register(models.Student)
+
+in terminal write
+python manage.py makemigrations
+python manage.py migrate
+
+create a folder name (must be) templates tehn create a folder name student then in the 
+student folder create a html file name index.html then write 
+
+<form class="row g-3" method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+            <div class="col-md-6">
+                <label for="nm" class="form-label">Name</label>
+                <input type="text" name="name" class="form-control" id="nm">
+            </div>
+            <div class="col-md-6">
+                <label for="inputPassword4" class="form-label">Password</label>
+                <input type="password" name="password" class="form-control" id="inputPassword4">
+            </div>
+            <div class="col-12">
+                <label for="inputAddress" class="form-label">Address</label>
+                <input type="text" name="address" class="form-control" id="inputAddress" placeholder="1234 Main St">
+            </div>
+            <div class="col-md-6">
+                <label for="inputCity" class="form-label">City</label>
+                <input type="text" name="city" class="form-control" id="inputCity">
+            </div>
+            <div class="col-md-4">
+              <label for="inputEmail4" class="form-label">Email</label>
+              <input type="email" name="email" class="form-control" id="inputEmail4">
+            </div>
+            <div class="col-md-2">
+                <label for="inputZip" class="form-label">Zip</label>
+                <input type="text" name="zip" class="form-control" id="inputZip">
+            </div>
+            <div class="input mb-2">
+              <input type="file" class="form-control" id="inputGroupFile02" name="photo">
+              <label class="input" for="inputGroupFile02">Upload</label>
+          </div>
+            <div class="col-12">
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox" name="check" id="gridCheck">
+                    <label class="form-check-label" for="gridCheck">Check me out</label>
+                </div>
+            </div>
+            <div class="col-12">
+                <button type="submit" class="btn btn-primary">Sign in</button>
+            </div>
+        </form>
+
+in views.py file write
+
+from django.shortcuts import render, HttpResponse
+from . import models
+
+# Create your views here.   
+def home(request):
+    if request.method == 'POST':
+        name = request.POST.get('name')
+        password =  request.POST.get('password')
+        address = request.POST.get('address')
+        city = request.POST.get('city')
+        email = request.POST.get('email')
+        zip =  request.POST.get('zip')
+        check_box = request.POST.get('check_box')
+        photo = request.FILES.get('photo')
+        if check_box == 'on':
+            check_box=True
+        else:
+            check_box=False
+
+        student = models.Student(name = name, password = password, address = address, city = city, 
+                                 email = email, zip = zip, check_box = check_box, photo = photo )
+        student.save()
+        return HttpResponse("saved successfully")
+    return render(request, "student/index.html")
+
+create a urls.py file in the Student app then write 
+
+from django.urls import path
+from . import views
+urlpatterns = [
+    path('', views.home),
+]
+
+in the main url write 
+
+from django.contrib import admin
+from django.urls import path, include
+
+#media files
+from django.conf.urls.static import static
+from django.conf import settings
+
+urlpatterns = [
+    path('admin/', admin.site.urls),
+    path('',include('student.urls'))
+]
+# media files
+urlpatterns += static(settings.MEDIA_URL, document_root = settings.MEDIA_ROOT)
+
+======================================================================================================
+
+django built in forms with crispy forms
+
+# create database table 
+
+models.py file 
+
+#for media files  
+def student_login_form(instance, file_name):
+    return os.path.join('login_users/users', instance.username, file_name)
+
+class LoginTable(models.Model):  
+    username = models.CharField(max_length=100)
+    password = models.CharField(max_length=100)
+    picture = models.ImageField(upload_to= student_login_form, default=None, null=True)
+
+in the terminal write : python manage.py makemigrations
+		        python manage.py migrate
+-------------------------------------------------------------------------------------------------------
+
+create forms.py in the app (app name: Student)
+
+from django import forms
+from student import models
+
+class LoginTableForm(forms.ModelForm):
+	#password hidden
+    password = forms.CharField(widget=forms.PasswordInput())
+    class Meta:
+        model = models.LoginTable
+        fields= '__all__'
+        # or  fields= ["username", "password" "picture"]
+        labels = {
+            'username':"User Name",
+            "password":"Password",
+            "picture":"Picture"
+        }
+        help_texts = {
+            "password":"Password must be contain a number & capital Alphabet"
+        }
+
+
+----------------------------------------------------------------------------------------------------------
+
+in views.py file write
+
+def login_form(request):
+    if request.method =="POST":
+        form = forms.LoginTableForm(request.POST, request.FILES)
+        if form.is_valid():
+            form.save()
+            return HttpResponse("saved successfully")
+    else:
+        form = forms.LoginTableForm()
+        return render(request, "student/login.html",{"form" : form})
+
+------------------------------------------------------------------------------------------------------
+create a login.html file in the template folder then write 
+#for crispy form
+{%load crispy_forms_tags %} 
+   <form class="container" method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+       {{ form|crispy }}
+        <button type="submit" class="btn btn-primary">Submit</button>
+   </form>
+
+-----------------------------------------------------------------------------------
+
+urls.py file in the app (name:student)
+
+from django.urls import path
+from . import views
+urlpatterns = [
+    path('login/', views.login_form)
+]
+
+cripspy form(for better view)in the terminal write 
+pip install django-crispy-forms
+pip install crispy-bootstrap5
+in the settings.py file in the installed apps write 
+[	'crispy_forms',
+	'crispy_bootstrap5',	]
+CRISPY_TEMPLATE_PACK = 'bootstrap5'
+==========================================================================================================
+
+                                    show all students
+in models.py file 
+//
+class Student(models.Model):
+    name = models.CharField(max_length=50)
+    password = models.CharField(max_length=30)
+    address = models.CharField(max_length=200)
+    city = models.CharField(max_length=50)
+    email = models.EmailField(max_length=50)
+    zip = models.IntegerField()
+    check_box = models.BooleanField()
+    photo = models.ImageField(upload_to= student_directory_name, default=None, null=True)
+
+    def __str__(self):
+        return f"{self.name}"
+//
+in the views.py file write
+def student_show(request):
+    students = models.Student.objects.all()
+    return render(request, 'student/all_information.html', {"students" : students})
+
+ create all_information.html file in the 
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <!-- Required meta tags -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+
+    <title>Hello, world!</title>
+  </head>
+  <body>
+   <h1>All student list</h1>
+    <div class="container">
+        {% for student in students %}
+        <div class="card" style="width: 18rem;">
+            <img src="{{student.photo.url}}" class="card-img-top" alt="...">
+            <div class="card-body">
+            <h5 class="card-title">{{student.name}}</h5>
+            <p class="card-text">{{student.address}}</p>
+            <p class="card-text">{{student.city}}</p>
+            <p class="card-text">{{student.email}}</p>
+            <a href="#" class="btn btn-primary">Edit</a>
+            <a href="#" class="btn btn-primary">Delete</a>
+            </div>
+        </div>
+    </div>
+   {% endfor %}
+
+    <!-- Optional JavaScript; choose one of the two! -->
+
+    <!-- Option 1: Bootstrap Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
+
+    <!-- Option 2: Separate Popper and Bootstrap JS -->
+    <!--
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.2/dist/umd/popper.min.js" integrity="sha384-IQsoLXl5PILFhosVNubq5LC7Qb9DXgDA9i+tQ8Zj3iwWAwPtgFTxbJ8NT4GN1R8p" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.min.js" integrity="sha384-cVKIPhGWiC2Al4u+LWgxfKTRIcfu0JTxR+EQDz/bgldoEyl4H0zUF0QKbrJ0EcQF" crossorigin="anonymous"></script>
+    -->
+  </body>
+</html>
+
+in urls.py file write 
+
+from django.urls import path
+from . import views
+urlpatterns = [
+    path('', views.home),
+    path('login/', views.login_form),
+    path('student_show/', views.student_show)
+]
+
+========================================================================================================
+
+                                    Edit Student details
+html
+<a href="{% url 'update' student.id %}" class="btn btn-primary">Edit</a>
+
+urls.py 
+path('update_student/<int:id>/', views.update_student, name="update")
+
+views.py file write 
+def update_student(request, id):
+        student =models.Student.objects.get(id=id)
+        if request.method == 'POST':
+            data = request.POST
+            name = data.get('name')
+            password =  data.get('password')
+            address = data.get('address')
+            city = data.get('city')
+            email = data.get('email')
+            zip =  data.get('zip')
+            photo = request.FILES.get('photo')
+        
+            student.name = name
+            student.password = password
+            student.address = address
+            student.city = city
+            student.email = email
+            student.zip = zip
+            student.photo = photo
+            new_photo = request.FILES.get('photo')
+            if new_photo:
+                student.photo = new_photo
+            student.save()
+            return redirect('home')
+        return render(request, "student/index.html", {"student": student, "edit": True})
+
+
+index.html i wrote the wrong name but it will be create.html
+     <div class="container">
+        {% if edit %}
+            <h1>Update the Student Information</h1>
+        {% else %}
+            <h1>Student Registration Form</h1>
+        {% endif %}
+        
+        <form class="row g-3" method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+            
+            <div class="col-md-6">
+                <label for="nm" class="form-label">Name</label>
+                <input type="text" name="name" class="form-control" id="nm" value="{{ student.name }}">
+            </div>
+            
+            <div class="col-md-6">
+                <label for="inputPassword4" class="form-label">Password</label>
+                <input type="password" name="password" class="form-control" id="inputPassword4" value="{{ student.password }}">
+            </div>
+            
+            <div class="col-12">
+                <label for="inputAddress" class="form-label">Address</label>
+                <input type="text" name="address" class="form-control" id="inputAddress" value="{{ student.address }}" placeholder="1234 Main St">
+            </div>
+            
+            <div class="col-md-6">
+                <label for="inputCity" class="form-label">City</label>
+                <input type="text" name="city" class="form-control" id="inputCity" value="{{ student.city }}">
+            </div>
+            
+            <div class="col-md-4">
+                <label for="inputEmail4" class="form-label">Email</label>
+                <input type="email" name="email" class="form-control" id="inputEmail4" value="{{ student.email }}">
+            </div>
+            
+            <div class="col-md-2">
+                <label for="inputZip" class="form-label">Zip</label>
+                <input type="text" name="zip" class="form-control" id="inputZip" value="{{ student.zip }}">
+            </div>
+            
+            <div class="mb-2">
+                <input type="file" class="form-control" id="inputGroupFile02" name="photo">
+                <label class="form-label" for="inputGroupFile02">Upload</label>
+                {% if student.photo %}
+                    <br>
+                    <img src="{{ student.photo.url }}" alt="Current Photo" width="100">
+                {% endif %}
+            </div>
+            
+            <div class="col-12">
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox" name="check" id="gridCheck">
+                    <label class="form-check-label" for="gridCheck">Check me out</label>
+                </div>
+            </div>
+            
+            <div class="col-12">
+                <button type="submit" class="btn btn-primary">
+                    {% if edit %} Update {% else %} Sign Up {% endif %}
+                </button>
+            </div>
+        </form>
+    </div>
+
+==============================================================================================
+
+Delete a student 
+
+views.py 
+def delete_student(request, id):
+    student = models.Student.objects.get(id=id)
+    student.delete()
+    return redirect('home')
+
+urls.py
+ path('delete_student/<int:id>/', views.delete_student, name="delete")
+
+index.html file 
+<a href="{% url 'delete' student.id %}" class="btn btn-danger">Delete</a>
+
+

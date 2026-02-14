@@ -1,0 +1,51 @@
+body{
+    background-color: black;
+}
+
+
+.navbar-toggler{
+    background-color: bisque;
+}
+.hero{
+    display: flex;
+    text-align: center;
+    justify-content: center;
+    align-items: center;
+    background-image: url("../assets/bg-hero.jpg");
+    background-repeat: no-repeat;
+    background-size: cover;
+    height: 100vh;
+}
+.image1{
+    width: 500px;
+}
+.abt2{
+    text-align: center;
+    align-items: center;
+    justify-content: center;
+}
+.project{
+    gap: 10px;
+    align-items: center;
+}
+.card{
+    display:flex;
+    text-align: center;
+    align-items: center;
+    justify-content: center;
+}
+.contctimg{
+    background-image: url("../assets/dummyimage1");
+    background-repeat: no-repeat;
+    height: 400px;
+    justify-content: center;
+    align-items: center;
+    object-fit: cover;
+    display: flex;
+}
+.contctilmnt{
+    background-color: aqua;
+    border-radius: 2px;
+    color: aliceblue;
+    width: 300px;
+}

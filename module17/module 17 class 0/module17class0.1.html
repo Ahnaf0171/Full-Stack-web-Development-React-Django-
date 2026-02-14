@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <button onclick="Alert()">Alert</button>
+    <br>
+    <br>
+    <button onclick="showConfirm()">Confirm</button>
+    <br>
+    <br>
+    <button onclick="input()">Input</button>
+    <br>
+    <br>
+    <button onclick="Open()">Open</button>
+    <br>
+    <br>
+    <button onclick="Close()">close</button>
+    <br>
+    <br>
+    <button onclick="click1('clicked in the button')">Onclick</button>
+    <br>
+    <br> 
+    <button onmouseover ="click2('mouse over in the button')" > mouseover</button>
+    <br>
+    <br> 
+    <button onmouseout = "click3('mouse out in the button')"> mouseout</button>
+    <br>
+    <br> 
+    <input onchange="click4('changed')">
+    <br>
+    <br> 
+    <input onkeydown="click5('keydown')">
+    <br>
+    <br> 
+    <input onkeyup="click6('keyup')">
+    <br>
+    <br> 
+    <script>
+      function click1(msg1){
+            console.log(msg1)
+        }
+        function click2(msg2){
+            console.log(msg2)
+        }
+        function click3(msg3){
+            console.log(msg3)
+        }
+        function click4(msg4){
+            console.log(msg4)
+        }
+        function click5(msg5){
+            console.log(msg5)
+        }
+        function click6(msg6){
+            console.log(msg6)
+        }
+        function click7(msg7){
+            console.log(msg7)
+        } 
+      
+    let num2 = 5.667678;
+    
+    //number to string
+    console.log(num2.toString())
+    
+    //fixed value
+    console.log(num2.toFixed(3))    
+   
+
+    // string to float
+    let num3 = "5.667678";
+    console.log(parseFloat(num3)); 
+
+    //window function
+
+    //Alert
+        function Alert(){
+            let alert1 = alert("save successfully"); 
+            document.write(alert1)   
+    }
+     //Confirm
+     function showConfirm(){
+            let confirm_result = confirm("Do you want to delete!");  
+            document.write(confirm_result)       
+    } 
+    //input 
+    function input(){
+     let input_prompt = prompt("write your name here: ")
+     document.write(input_prompt) 
+    }
+    // new tab open
+    function Open(){
+        open();
+    }
+    // close tab
+    function Close(){
+        close();
+    }
+
+    //Set Time Out
+    setTimeout(function() {
+        alert("your time is out")
+        
+    }, 10000);
+
+    // Navigator 
+
+    let AppName = navigator.appName;
+    let appCodeName = navigator.appCodeName;
+    let appVersion = navigator.appVersion;
+    let cookieEnabled = navigator.cookieEnabled;
+    let languages = navigator.languages;
+    let  platform = navigator.platform;
+    let  onLine = navigator.onLine;
+    let userAgent = navigator.userAgent;
+    
+
+    document.write( AppName+"<br>")
+    document.write( appCodeName+"<br>")
+    document.write( appVersion+"<br>")
+    document.write( cookieEnabled+"<br>")
+    document.write( languages+"<br>")
+    document.write( platform+"<br>")
+    document.write( onLine+"<br>")
+    document.write( userAgent+"<br>")
+
+    // Navigator Geo location
+
+    navigator.geolocation.getCurrentPosition(function(position){
+        let latitude = position.coords.latitude;
+        let longitude = position.coords.longitude;
+        let speed = position.coords.speed;
+        document.write("latitude"+latitude+"<br>")
+        document.write("longitude"+longitude+"<br>")
+        document.write("speed"+speed+"<br>")
+    })
+
+
+
+    </script>
+</body>
+</html>

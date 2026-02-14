@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>All car Show</h1>
+    {% for car in car_detail %}
+        <h1>{{car.car_name}}</h1>
+        <h3>{{ car.car_company}}</h3>
+        <h3>{{ car.ceo_name}}</h3>
+        <h4>{{ car.fuel_types}}</h4>
+        <p>-----------------</p>
+    {% endfor %}
+</body>
+</html>

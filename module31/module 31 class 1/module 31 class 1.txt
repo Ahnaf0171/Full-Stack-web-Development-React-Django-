@@ -1,0 +1,10 @@
+react.dev ai website ta te pura documentation deya ase 
+npm.dev a shob kaj hoy react er 
+first ami vite software ta install kore nibo 
+first a amk node.js software ta install kore nite hbe 
+trpr command likhte hbe npm create vite@latest
+name dibo trpr react select krbo trpr javascript select korbo 
+then ami jodi npm run dev
+app.jsx a jodi ami likhi rfce tahole ami dekhbo rect import hoye gese
+(atar jnno .es7 nam a akta package install kora lagbe vs code a)  
+trpr ami code er terminal a likhbo npm run build tokhn akta folder create hobe build nam er 

@@ -1,0 +1,66 @@
+.box1{
+    height: 300px;
+    border: 2px solid red;
+    background-color: aqua;
+}
+.box2 {
+    background-image: url('../images/bg1.jpg'); /* Adjust the path */
+    height: 1000px;
+    
+    background-size: cover; /* Full image in a div */
+    background-repeat: no-repeat; /* Optional */
+    border: 1px solid black; /* Optional: For debugging */
+}
+
+.box3{
+    background-image: url('../images/b2.jpeg');
+    height:2000px;
+    background-repeat: repeat-y;
+}
+.box6{
+    background-color: aquamarine;
+    border:2px solid;
+    height: 200px;
+    width:200px;
+    border-radius: 50%;
+    cursor:copy;
+    float: inline-end;
+}
+.box7{
+    background-color:blueviolet;
+    border:5px dotted;
+    height: 200px;
+    width:500px;
+    border-radius: 10px 20px 30px 40px dashed green;
+    cursor: crosshair;
+}
+.box7:hover{
+    background-color: aqua;
+}
+
+.box8{
+    background-color: yellowgreen;
+    border:2px solid black;
+    height: 200px;
+    width:500px;
+    border-radius:20px;
+    cursor:pointer;
+}
+
+.box9{
+    background-color: red;
+    border:2px solid;
+    height: 200px;
+    width:500px;
+    border-radius:40px ;
+    cursor:grab;
+}
+.d1{
+    display:block;
+}
+.d2{
+    display:none;
+}
+.d3{
+    display: inline;
+}

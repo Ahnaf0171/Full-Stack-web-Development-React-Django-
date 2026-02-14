@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <title>module 17 class0</title>
+</head>
+<body>
+    <!--DOM (Document Object Model)--> 
+    
+    <!--HTML Element Find--> 
+    
+    <!--HTML Element Find by ID--> 
+    <p id="id1"> </p>
+
+    <!--HTML Element Find by Class--> 
+    <h2 class="hpclass">heloo i am h2 html</h2>
+    <h5 class="hpclass">heloo i am h5 html</h5>
+    <p class="hpclass">heloo i am p html</p>
+    
+    <!--HTML Element Find by Name--> 
+    <h2 Name="hpName">heloo i am h2 html</h2>
+    <h5 Name="hpName">heloo i am h5 html</h5>
+    <p Name="hpName">heloo i am p html</p>
+
+      <!--HTML Element Find by Tag--> 
+      <h3>heloo i am h3 html</h3>
+      
+    <!--time--> 
+    <h1></h1>
+    <button onclick="Time()">Time</button>
+
+    <!--Domain check-->
+    <h4></h4>
+    <button onclick="Domain_check()">Domain_check</button>
+    
+    <!--Cookie check-->
+    <h4 id="cookie"></h4>
+    <button onclick="Cookie_check()">Cookie_check</button>
+
+    <!--Title check-->
+    <h4 id="title"></h4>
+    <button onclick="Title_check()">Title_check </button>
+    <!--Title check-->
+    <h1 id="url"></h1>
+    <button onclick="Url_check()">url_check </button>
+     <!--Document Replace-->
+     <h1 id="replace"></h1>
+     <button onclick="Document_replace()">Document_replace </button>
+     <br>
+     <br>
+     
+     <!-- New window Document-->
+      <button onclick="New_window_document()">about Ahnaf</button>
+
+    <!-- length of tag -->
+     <p>1</p>
+     <p>2</p>
+     <p>3</p>
+     <p>4</p>
+     <p>5</p>
+     <button onclick="length_count()">length_count</button>
+
+     <!-- Add two numbers-->
+    <br> 
+    <input id="n1"><br>
+    <input id="n2"><br>
+    <button onclick="add_two_numbers()">result</button>
+    <h1 id="add_result"></h1>
+    <!--CSS change by DOM-->
+    <h2 id="css_change">Hy i am CSS</h2>
+    <button onclick="Blue()"> Blue</button>
+    <button onclick="Remove()">Remove</button>
+    <br>
+    <br>
+    <br>
+     
+    <img  id="demmo" src="https://dummyimage.com/600x400/000/fff"
+            width="200px"
+            height = "200px"
+            >
+            <br>
+    <button onclick ="Change_image()"> Change</button>        
+    
+    
+    <!--QUERY SELECTOR-->
+    <h1> Hello h1</h1>
+    <h3 id ="h3_id">hello h3</h3>
+    <p name="p_name"> hello p tag</p>
+    <b class="b_class"> hello B tag</b>
+    <br>
+    <button onclick="Change()"> Change</button>
+
+    <script>
+        //HTML Element Find by ID
+        let id_check = document.getElementById("id1");
+            id_check.innerHTML = "hello i am alif by ID"
+
+        //HTML Element Find by Class
+        let class_check = document.getElementsByClassName("hpclass")
+            class_check[0].innerHTML = "I am h2 JS by class";
+            class_check[1].innerHTML = "I am h5 JS by class"
+            class_check[2].innerHTML = "I am p JS by class"
+        
+        //HTML Element Find by Name
+        let Name_check = document.getElementsByName("hpName")
+            Name_check[0].innerHTML = "I am h2 JS by Name";
+            Name_check[1].innerHTML = "I am h5 JS by Name"
+            Name_check[2].innerHTML = "I am p JS by Name"
+        
+        //HTML Element by Tag
+        let Tag_check = document.getElementsByTagName("h3")
+            Tag_check[0].innerHTML = "hello i am h3 tag by tag";
+        
+        // Time check
+        function Time(){
+            let time_check = document.lastModified;
+            document.getElementsByTagName('h1')[0].innerHTML = time_check;
+            
+        }
+        
+        function Domain_check(){
+            let domain_check = document.domain;
+            document.getElementsByTagName('h4')[0].innerHTML = domain_check;
+            
+        }
+        function Cookie_check(){
+            let cookie_check = document.cookie;
+            document.getElementById('cookie').innerHTML = cookie_check;
+        }
+        
+        function Title_check(){
+            let title_check = document.title;
+            document.getElementById('title').innerHTML = title_check;
+        }
+        function Url_check(){
+            let url_check = document.URL;
+            document.getElementById('url').innerHTML = url_check;
+        }
+
+        // Document Replace
+        function Document_replace(){
+            document.open('text/html',replace);
+            document.write("My name is Ahnaf")
+            document.close()
+        }
+        //New_window_document
+        function New_window_document(){
+            let win = window.open();
+            win.document.open()
+            win.document.write("My name is Abdullah Ahnaf. I am 27 years old")
+            win.document.close();
+        }
+        // tag count
+        function length_count(){
+            let count_tag = document.getElementsByTagName('p');
+            alert(count_tag.length)
+        }
+        //Add two numbers
+        function add_two_numbers(){
+            let n1 = document.getElementById('n1').value
+            let n2 = document.getElementById('n2').value
+            let result = parseFloat(n1) + parseFloat(n2)
+            document.getElementById("add_result").innerHTML = result;
+        }
+        function Blue(){
+           let change_color = document.getElementById('css_change');
+           change_color.classList.add('text-primary')
+        }
+        function Remove(){
+           let change_color = document.getElementById('css_change');
+           change_color.classList.remove('text-primary')
+        }
+        function Change_image(){
+            let image_result = document.getElementById('demmo')
+            image_result.src="https://dummyimage.com/600x600/000/fff"
+            image_result.height = 400
+            image_result.width = 400
+        }
+        // QUERY SELECTOR
+        function Change(){
+            
+            document.querySelector('h1').innerHTML = "Hello h1 manipulated";
+            document.querySelector('#h3_id').innerHTML = "Hello h3 manipulated";
+            document.querySelector('p[name="p_name"]').innerHTML = "Hello p manipulated";
+            document.querySelector('.b_class').innerHTML = "Hello B manipulated";
+
+
+        }
+
+    </script>
+</body>
+</html>

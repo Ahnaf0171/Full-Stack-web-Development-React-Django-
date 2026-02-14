@@ -1,0 +1,6 @@
+userid: shorif
+password : Alif@0171
+
+function based views
+
++ django signup form + login form + login requred used 

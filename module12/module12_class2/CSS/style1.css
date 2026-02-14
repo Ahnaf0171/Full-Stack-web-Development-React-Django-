@@ -1,0 +1,144 @@
+.font1{
+    font-style: italic;
+    font-weight: 900;
+    font-size: 2em; /* 32 px*/
+    line-height: 2;
+    font-family: 'Courier New', Courier, monospace;
+
+}
+.font2{
+    font:italic 900 2em/2 'Courier New', Courier, monospace;
+}
+
+.font3{
+    word-spacing: 1em;
+    letter-spacing: 8px;
+    
+}
+.box1{
+    border: 3px solid red;
+    height: 100px;
+    width: 200px;
+    padding: 20px;
+    box-sizing: border-box;
+    margin: 20px 0px 0px 40px;
+}
+.box2{
+    background-color: yellowgreen;
+    height: 100px;
+    width: 200px;
+    box-sizing: border-box;
+    padding:25px 0px 0px 50px;
+    margin-top: 50px;
+    margin-left:40px;
+    border: 3px solid blueviolet;
+
+
+}
+.overflow1{
+    overflow: hidden;
+    height: 100px;
+    width: 200px;
+    border: 5px solid blue;
+}
+.overflow2{
+    overflow: auto;
+    height: 100px;
+    width: 200px;
+    border: 5px solid blue;
+}
+.overflow3{
+    overflow-wrap: break-word;
+    height: 100px;
+    width: 100px;
+    border: 5px solid blue;
+    overflow: auto;
+}
+.normal-box{
+    height: 200px;
+    width: 800px;
+    border: 5px solid black;
+    background-color: aquamarine;
+}
+.fixed{
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    border: 2px solid black;
+    background-color: blue;
+    height: 50px;
+    width: 50px;
+}
+.container{
+    height: 500px;
+    width:500px;
+    background-color: aqua;
+    border:5px solid black;
+    position:relative;
+}
+.static-box{
+    height: 50px;
+    width:200px;
+    background-color: brown;
+    border: 3px solid blue;
+    margin-top: 20px;
+    margin-left: 20px;
+    color:beige;
+    position: static;
+
+}
+.relative-box{
+    height: 50px;
+    width:200px;
+    background-color: yellow;
+    border: 3px solid black;
+    margin-top: 20px;
+    margin-left: 20px;
+    color:beige;
+    position: relative;
+    left:20px;
+    top:30px
+}
+.absolute-box{
+    height: 50px;
+    width:200px;
+    background-color: blueviolet;
+    border: 3px solid black;
+    color:beige;
+    position:absolute;
+    top:200px;
+    left:50px
+   
+}
+.img1{
+    height: 550px;
+    width: 550px;
+    background-color: red;
+    filter: blur(5px);
+}
+.img2{
+    height: 500px;
+    width: 500px;
+    background-color: red;
+    filter:brightness(.5)
+}
+
+.important{
+    color: blue;
+}
+h1{
+    color: brown !important;
+}
+
+:root{
+    --primary-color: green;
+}
+.v1{
+    color: var(--primary-color)
+}
+.v2{
+    color: var(--primary-color)
+}
+.v3{
+    color: var(--primary-color)
+}

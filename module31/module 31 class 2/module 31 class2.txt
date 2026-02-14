@@ -1,0 +1,19 @@
+for creating a project write in the terminal
+npm create vite@latest
+src folder moddhe ama components nm a akta folder create korbo 
+amra code likhi app.jsx a 
+r ai app.jsx ta k arro shundor kore sajanor jnno amra component folder er moddhe shob likhi shundor kore 
+assets folder er moddhe amra file and image gulh rakhi.
+react age class based chilo akhn functional components use kora jay tai amra hook use korbo amra custom hook use korte pari 
+pages er moddhe onekgulh component mile akta index akta page hote pare, about akta page jhote pare, dashboard akta page hote pare 
+services er moddhe amra Django diye j api banai tar logic gulh likhbo 
+store er moddhe global kichu use korle oigulh rakhbo 
+css design korar jnno file gulh 
+utils er moddhe helper type er function gulh rakhbo 
+1.40 minutes 
+-----------------------------------------------------------------------------
+akta folder open kore terminal a jeye likhbo npm create vite@latest then project er name likhbo then cd diye oi project er folder a dhukbo then terminal a likhbo npm install
+npm i bootstrap
+2.7 hours
+
+ 

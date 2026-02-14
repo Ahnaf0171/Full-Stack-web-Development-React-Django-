@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module17 class2</title>
+</head>
+<body>
+    <style>
+        .css_id1{
+            color:red;
+        }
+        .id2{
+            border: 5px solid yellow;
+        }
+    </style>
+
+    <h1>Hello welcome to my website</h1>
+    <P> Harry Potter Movie</P>
+    <!--Builtin Event with function-->
+    <h2 onmouseover=" mouse_over()" >MouseOver and create a input field for your name</h2>
+    <!--Builtin Event with function-->
+    <button onclick="movie_delete()">Delete</button>
+
+    <!-- DOM(Document Object Model) when we inspect a page then click on the element then dom create an HTML file 
+    this is not actual html code when we select view page source then we can see the original HTML code
+    by DOM we can change the anything in a page and this changes i can see in the element section head,
+    body, button called a node  that means the html file no changes only changes i have seen in the element section-->
+
+    <!--DOM element change by id-->
+    <h1 id="name_id">My name is Ahnaf</h1>
+    <button onclick="name_change()">Change</button>
+    <!--DOM element change by class-->
+    <h1 class="fruits">I am Orange</h1>
+    <h1 class="fruits">I am Banana</h1>
+    <button onclick="fruit_change()"> Class Change</button>
+    <!--DOM element change by tag-->
+    <h3>I am tag h3</h3>
+    <h3>I am tag h3</h3>
+    <button onclick="tag_change()">Tag Change</button>
+    <!--DOM element change by id url check-->
+    <h1 id="url_id">URL of my website</h1>
+    <button onclick="url()">URL</button>
+
+    <!--DOM element change by id time check-->
+    <h1 id="time_id">Last Modified Time Check</h1>
+    <button onclick="modified_time()">Last Modified Time</button>
+
+     <!--DOM element change by id page-->
+     <br>
+     <button onclick="new_tab()">New tab</button>
+
+     <!--DOM element change by HTML AND css-->
+    <h1 id="html_id">hello i am HTML</h1>
+    <button onclick="html_change()">color</button>
+    <br>
+
+    <!--DOM element change by css-->
+    <h1 id="css_id" style="display:NONE">hello i am css</h1>
+
+    <button onclick="css_change()">css</button>
+    <br>
+    <!--DOM element change by css-->
+    <h1 id="css2_id">hello i am css2</h1>
+    <br>
+
+    <button onclick="css2_change()">css2</button>
+
+    <!--DOM element change by remove css class-->
+    <h1 class="css_id1" >hello i am css class1</h1>
+    <h1 class="css_id1" >hello i am css class2</h1>
+    <br>
+
+    <button onclick="remove_css_class()">remove</button>
+
+    <!--DOM element change by add css class-->
+    <h1 class="css_id2 " >hello i am css class1</h1>
+    <h1 class="css_id2 " >hello i am css class2</h1>
+    <br>
+    <button onclick="add_css_class()"> CSS Add</button>
+    <br>
+<!--DOM element using calculator-->
+    <labeL for="n1">Number 1:</labeL>
+    <input type="text" name="n1" >
+    <br>
+    <labeL for="n2"> Number 2:</labeL>
+    <input type="text" name="n2" >
+    <br>
+    <button onclick="add_two()">Add</button>
+<br>
+<h1 id="r1"> Result:</h1>
+<!--DOM using adding elements in a list-->
+<ul id="ul_id">
+    <li class="items">egg</li>
+    <li class="items">milk</li>
+    <li class="items">butter</li>
+</ul>
+<input id="input1" type="text">
+<button onclick="add_items()">Add Items</button>
+<button onclick="add_items_query_selector()">Add ItemsUsing query selector</button>
+
+
+
+
+
+
+
+    
+<script>
+    //Builtin Event
+    alert("logged in Successfully");
+    
+    //Builtin Event with function 
+    function movie_delete(){
+        confirm("DO you want to delete permanently")
+    }
+    function mouse_over(){
+        prompt("Write your name here ")
+    }
+    //DOM element change by id
+    function name_change(){
+        const name = document.getElementById("name_id");
+        console.log(name)
+        name.textContent = "I am Rakibul Islam";
+    }
+      //DOM element change by id
+      function fruit_change(){
+        const fruits_name = document.getElementsByClassName("fruits");
+        console.log(fruits_name)
+        fruits_name[0].textContent = "I am  pineapple";
+        fruits_name[1].textContent = "I am lichi";
+    }
+      //DOM element change by tag
+      function tag_change(){
+        const tag_name = document.getElementsByTagName("h3");
+        console.log(tag_name)
+        for (let i = 0; i<tag_name.length; i++){
+            tag_name[i].textContent = "I am changed h3"
+        }   
+    }
+    //DOM element change by id and domain check
+    function url(){
+        const url_name = document.getElementById("url_id");
+        console.log(url_name)
+        url_name.textContent = document.URL;
+    }
+     //DOM element change by id and time check
+    function modified_time(){
+        const time_check = document.getElementById("time_id");
+        console.log(time_check)
+        time_check.textContent = document.lastModified;
+    }
+    function new_tab(){
+        const new_tab =document.open();
+        new_tab.write("hello i am new tab")
+    }
+    
+    // DOM change the color with html change 
+    function html_change() {
+    const html1 = document.getElementById("html_id");
+    html1.innerHTML = '<p style="color: red;"> hello, I am colorful HTML</p>';
+}
+// DOM change the color with CSS change 
+    function css_change() {
+    const css = document.getElementById("css_id");
+    css.style.display = "block";  
+    }
+// DOM change the color with CSS change 
+function css2_change() {
+    const css = document.getElementById("css2_id");
+    css.style.display = "none";  
+    }
+function remove_css_class() {
+    const elements = document.getElementsByClassName("css_id1");
+
+    // Convert HTMLCollection to an array and remove class from each element
+    Array.from(elements).forEach(element => {
+        element.classList.remove("css_id1");
+    });
+}
+function add_css_class() {
+    const elements = document.getElementsByClassName("css_id2");
+
+    // Convert HTMLCollection to an array and remove class from each element
+    Array.from(elements).forEach(element => {
+        element.classList.add("id2");
+    });
+}
+    function add_two(){
+        const num1= document.getElementsByName("n1")[0].value;
+        const num2= document.getElementsByName("n2")[0].value;
+        const result1 =parseInt(num1)+parseInt(num2);
+        const res= document.getElementById("r1")
+        res.innerHTML= result1;
+    }
+    function add_items(){
+        const ul_class = document.getElementById("ul_id");
+        const el = document.createElement("li")
+        const input = document.getElementById("input1")
+        el.classList.add("items")
+        el.innerHTML = input.value;
+        ul_class.appendChild(el);
+        input.value=''
+
+    }
+    function add_items_query_selector(){
+        const ul_class = document.querySelector("#ul_id");
+        const el = document.createElement("li")
+        const input = document.querySelector("#input1")
+        el.classList.add(".items")
+        el.innerHTML = input.value;
+        ul_class.appendChild(el);
+        input.value=''
+
+    }
+
+
+
+</script>
+</body>
+</html>

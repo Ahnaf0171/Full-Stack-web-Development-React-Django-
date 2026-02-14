@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{% block title %} {% endblock %}</title>
+    <!-- <link rel="stylesheet" href="/style.css" /> -->
+    <!--<script src="//cdn.tailwindcss.com"></script>-->
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/style.css' %}"
+  </head>
+  <body class="bg-gray-100">
+    <div class="min-h-screen flex flex-col">
+      <!-- Top Navigation Bar -->
+      {% include 'components/header.html' %}
+
+      <div class="flex flex-1">
+        <!-- Sidebar -->
+        {% include 'components/nav.html '%}
+
+        <!-- Main Content -->
+        {% block content %}
+        {% endblock content %}
+
+
+      <!-- Footer -->
+      <footer class="bg-white shadow-sm mt-auto">
+        <div class="px-6 py-4 text-center text-gray-600">
+          <p>{{ footer_message }}</p>
+        </div>
+      </footer>
+    </div>
+    <script src="{% static 'js/test.js' %}"></script>
+  </body>
+</html>

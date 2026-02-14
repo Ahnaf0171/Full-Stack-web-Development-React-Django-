@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/milligram/1.4.1/milligram.css">
+
+    <title>Module 18 class1</title>
+</head>
+<body>
+    <div class="container">
+        <div class="row">
+            <div class="column">
+                <h1 style="text-align: center;">All Products</h1>
+                <a style="text-align:end;" href="create.html"><button>Add New</button></a>
+                <table>
+                    <tr>
+                        <th>Product id</th>
+                        <th>Product Name</th>
+                        <th>Product Code</th>
+                        <th>Unit Price</th>
+                        <th>Quantity</th>
+                        <th>Total Price</th>
+                        <th>Delete</th>
+                        <th>Edit</th>
+                    </tr>
+                    <tbody id = "product_list">
+
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+
+
+
+
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <script>
+        async function get_product(){
+            let url ="https://crud.teamrabbil.com/api/v1/ReadProduct"
+            let response = await axios.get(url)
+            console.log(response.data)
+            let products = response.data['data'] // convert into a array
+            products.forEach(item => {
+                document.getElementById("product_list").innerHTML += `
+                <tr>
+                    <td>${item['_id']}</td>
+                    <td>${item['ProductName']}</td>
+                    <td>${item['ProductCode']}</td>
+                    <td>${item['UnitPrice']}</td>
+                    <td>${item['Qty']}</td>
+                    <td>${item['TotalPrice']}</td>
+                    <td><button onclick="delete_product('${item['_id']}')">Delete</button></td>
+                    <td><button onclick="edit_product('${item['_id']}')"">Edit</button></td>
+
+                
+                </tr>
+                
+                `
+                
+            });
+        }
+        get_product()
+
+        async function delete_product(id){
+            let url =`https://crud.teamrabbil.com/api/v1/DeleteProduct/${id}`
+            let response = await axios.get(url)
+            document.getElementById("product_list").innerHTML = '';
+            get_product()
+        }
+        async function edit_product(id){
+            window.location = `update.html?id=${id}`;
+        } 
+
+        //
+
+    </script>
+    
+</body>
+</html>
